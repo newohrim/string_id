@@ -194,7 +194,9 @@ namespace foonathan { namespace string_id
         template<typename STORAGE_T>
         FOONATHAN_CONSTEXPR_FNC STORAGE_T id(const char* str)
         {
-            return detail::sid_hash(str);
+            STORAGE_T res;
+            detail::sid_hash(str, res);
+            return res;
         }
         
         /// \brief A useful literal to hash a string.

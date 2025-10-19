@@ -8,6 +8,7 @@
 #include "config.hpp"
 #include "hash.hpp"
 #include <cassert>
+#include <cstring>
 
 namespace foonathan { namespace string_id
 {

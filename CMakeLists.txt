@@ -50,6 +50,7 @@ set(CMAKE_LIBRARY_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/)
 set(HEADER_FILES 
     include/basic_database.hpp
     include/config.hpp
+    include/config_impl.hpp
     include/database.hpp
 	include/error.hpp
 	include/generator.hpp
@@ -62,9 +63,13 @@ set(src
     CACHE INTERNAL "")
 
 add_library(foonathan_string_id ${src})
-target_include_directories(foonathan_string_id PUBLIC "include")
+target_include_directories(foonathan_string_id PUBLIC 
+    $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
+    $<INSTALL_INTERFACE:include>)
 add_executable(foonathan_string_id_example example/main.cpp)
-target_include_directories(foonathan_string_id_example PUBLIC "include")
+target_include_directories(foonathan_string_id_example PUBLIC 
+    $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
+    $<INSTALL_INTERFACE:include>)
 target_link_libraries(foonathan_string_id_example PUBLIC foonathan_string_id)
 
 set(targets foonathan_string_id foonathan_string_id_example CACHE INTERNAL "")
@@ -72,5 +77,17 @@ set(targets foonathan_string_id foonathan_string_id_example CACHE INTERNAL "")
 set_target_properties(${targets} PROPERTIES CXX_STANDARD 20)
 
 foreach(target ${targets})
-    target_include_directories(${target} PUBLIC ${CMAKE_CURRENT_BINARY_DIR})
+    target_include_directories(${target} PUBLIC
+        $<BUILD_INTERFACE:${CMAKE_CURRENT_BINARY_DIR}/include>
+        $<INSTALL_INTERFACE:include>)
 endforeach()
+
+# one of the lines below works incorrectly.
+# a folder named include appears in vcpkg_installed/.../include dir.
+# there should be no include folder.
+
+install(DIRECTORY include DESTINATION .)
+install(DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/include DESTINATION .)
+
+install(TARGETS foonathan_string_id EXPORT foonathan_string_id_config)
+install(EXPORT foonathan_string_id_config NAMESPACE foonathan_string_id:: DESTINATION share/string-id/cmake)

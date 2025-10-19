@@ -138,7 +138,7 @@ namespace foonathan { namespace string_id
     inline collision_handler<STORAGE_T> set_collision_handler(collision_handler<STORAGE_T> h)
     {
 #if FOONATHAN_STRING_ID_ATOMIC_HANDLER
-        return collision_h.exchange(h);
+        return collision_h<STORAGE_T>.exchange(h);
 #else
         auto val    = collision_h;
         collision_h = h;
@@ -188,7 +188,7 @@ namespace foonathan { namespace string_id
     inline generation_error_handler<STORAGE_T> set_generation_error_handler(generation_error_handler<STORAGE_T> h)
     {
 #if FOONATHAN_STRING_ID_ATOMIC_HANDLER
-        return generation_error_h.exchange(h);
+        return generation_error_h<STORAGE_T>.exchange(h);
 #else
         auto val = generation_error_h;
         generation_error_h = h;
